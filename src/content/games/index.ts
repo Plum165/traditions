@@ -3,6 +3,7 @@ import { goFishGame } from './goFish';
 import { omoGame } from './omo';
 import { porridgeGame } from './porridge';
 import { redOrBlackGame } from './redOrBlack';
+import { sevenAndHalfGame } from './sevenAndHalf';
 import { sevensGame } from './sevens';
 
 /**
@@ -15,6 +16,7 @@ export const ALL_GAMES: Game[] = [
   redOrBlackGame,
   goFishGame,
   omoGame,
+  sevenAndHalfGame,
 ];
 
 export const PUBLISHED_GAMES: Game[] = ALL_GAMES.filter(

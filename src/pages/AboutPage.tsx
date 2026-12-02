@@ -113,6 +113,10 @@ export function AboutPage() {
               <Link to="/games/omo" className="font-medium text-[#7C2D36] underline underline-offset-4">
                 OMO
               </Link>
+              , and{' '}
+              <Link to="/games/seven-and-a-half" className="font-medium text-[#7C2D36] underline underline-offset-4">
+                7½
+              </Link>
               . Every addition uses a shared template supporting card games, board games, street
               games, playground games, and group traditions.
             </p>

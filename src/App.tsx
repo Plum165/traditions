@@ -42,6 +42,11 @@ const OmoPlayPage = lazy(() =>
     default: mod.OmoPlayPage,
   }))
 );
+const SevenAndHalfPlayPage = lazy(() =>
+  import('./pages/SevenAndHalfPlayPage').then((mod) => ({
+    default: mod.SevenAndHalfPlayPage,
+  }))
+);
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((mod) => ({ default: mod.AboutPage }))
 );
@@ -75,6 +80,7 @@ export default function App() {
               <Route path="/games/red-or-black/play" element={<RedOrBlackPlayPage />} />
               <Route path="/games/go-fish/play" element={<GoFishPlayPage />} />
               <Route path="/games/omo/play" element={<OmoPlayPage />} />
+              <Route path="/games/seven-and-a-half/play" element={<SevenAndHalfPlayPage />} />
               <Route path="/games/:slug" element={<GamePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contribute" element={<ContributePage />} />

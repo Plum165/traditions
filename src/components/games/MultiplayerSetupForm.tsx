@@ -35,6 +35,11 @@ interface MultiplayerSetupFormProps {
   onChangeCardTexture: (texture: CardTexture) => void;
   showBotDifficulty?: boolean;
   showCardTextureSelector?: boolean;
+  maxPlayers?: 4 | 5 | 6;
+  dealerSelection?: {
+    dealerChoice: 'random' | number;
+    onChangeDealerChoice: (choice: 'random' | number) => void;
+  };
   botDifficultyHint?: string;
   botDifficultyDescriptions?: Record<BotDifficulty, string>;
   extraSettingsTitle?: string;
@@ -50,12 +55,12 @@ const PREVIEW_EIGHT_DIAMONDS: StandardCard = {
   suit: 'diamonds',
 };
 
-const ORDINALS = ['1st', '2nd', '3rd', '4th'] as const;
+const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th'] as const;
 const DIFFICULTIES: readonly BotDifficulty[] = ['easy', 'normal', 'hard'];
 
 export function buildDefaultSeats(
   mode: MultiplayerGameMode,
-  count: 2 | 3 | 4,
+  count: 2 | 3 | 4 | 5 | 6,
   humanFirstIndex = 0,
   defaultDifficulty: BotDifficulty = 'normal'
 ): PlayerSeatConfig[] {
@@ -145,6 +150,8 @@ export function MultiplayerSetupForm({
   onChangeCardTexture,
   showBotDifficulty = false,
   showCardTextureSelector = true,
+  maxPlayers = 4,
+  dealerSelection,
   botDifficultyHint,
   botDifficultyDescriptions,
   extraSettingsTitle = 'House Rule & Experience Options',
@@ -155,10 +162,17 @@ export function MultiplayerSetupForm({
   const [showExtraSettings, setShowExtraSettings] = useState(false);
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
 
-  const playerCount = seats.length as 2 | 3 | 4;
+  const playerCount = seats.length as 2 | 3 | 4 | 5 | 6;
+  const playerCountOptions = Array.from(
+    { length: maxPlayers - 1 },
+    (_, i) => (i + 2) as 2 | 3 | 4 | 5 | 6
+  );
   const humanTurnIndex = seats.findIndex((s) => s.type === 'human');
   const hasBots = seats.some((s) => s.type === 'bot');
-  const validation = validateMultiplayerSeats(seats);
+  const validation = validateMultiplayerSeats(seats, {
+    minPlayers: 2,
+    maxPlayers,
+  });
 
   const handleModeChange = (nextMode: MultiplayerGameMode) => {
     setAttemptedSubmit(false);
@@ -168,7 +182,7 @@ export function MultiplayerSetupForm({
     onChangeSeats(buildDefaultSeats(nextMode, playerCount, 0, currentDifficulty));
   };
 
-  const handlePlayerCountChange = (nextCount: 2 | 3 | 4) => {
+  const handlePlayerCountChange = (nextCount: 2 | 3 | 4 | 5 | 6) => {
     if (nextCount === seats.length) return;
     setAttemptedSubmit(false);
     const currentDifficulty =
@@ -327,7 +341,10 @@ export function MultiplayerSetupForm({
       ...seat,
       name: seat.name.trim(),
     }));
-    const check = validateMultiplayerSeats(normalized);
+    const check = validateMultiplayerSeats(normalized, {
+      minPlayers: 2,
+      maxPlayers,
+    });
     if (!check.valid) {
       return;
     }
@@ -389,7 +406,9 @@ export function MultiplayerSetupForm({
                 Pass and Play
               </span>
               <span className="mt-1 text-xs text-[#524943]">
-                2–4 human players with privacy screens.
+                {maxPlayers > 4
+                  ? `2–${maxPlayers} human players with privacy screens.`
+                  : '2–4 human players with privacy screens.'}
               </span>
             </button>
 
@@ -421,14 +440,18 @@ export function MultiplayerSetupForm({
                 ? 'Total Players (You + Bots)'
                 : 'Number of Players'}
             </legend>
-            <div className="mt-2.5 grid grid-cols-3 gap-2">
-              {([2, 3, 4] as const).map((count) => (
+            <div
+              className={`mt-2.5 grid gap-2 ${
+                playerCountOptions.length > 3 ? 'grid-cols-3 sm:grid-cols-5' : 'grid-cols-3'
+              }`}
+            >
+              {playerCountOptions.map((count) => (
                 <button
                   key={count}
                   type="button"
                   onClick={() => handlePlayerCountChange(count)}
                   aria-pressed={playerCount === count}
-                  className={`min-h-[44px] rounded-md border px-2.5 py-2 text-xs font-medium tabular-nums transition-colors sm:text-sm ${
+                  className={`min-h-[44px] rounded-md border px-2 py-2 text-xs font-medium tabular-nums transition-colors ${
                     playerCount === count
                       ? 'border-[#7C2D36] bg-[#7C2D36] text-[#FAF7F2]'
                       : 'border-[#CFC4B4] bg-[#FAF7F2] text-[#1E1A18] hover:bg-[#EFE8DC]'
@@ -478,7 +501,7 @@ export function MultiplayerSetupForm({
                   ? 'Choose whether you play first or later, rename players, or reorder seats below.'
                   : mode === 'mixed'
                     ? 'Toggle each seat between Human and Bot (at least 1 human) and arrange turn order.'
-                    : 'Name players and arrange who takes the 1st, 2nd, 3rd, or 4th turn.'}
+                    : `Name players and arrange seats 1st through ${ORDINALS[seats.length - 1]}.`}
               </p>
             </div>
 
@@ -668,6 +691,49 @@ export function MultiplayerSetupForm({
               );
             })}
           </ol>
+
+          {dealerSelection && (
+            <fieldset className="mt-4 border-t border-[#DDD4C7] pt-4">
+              <legend className="text-xs font-semibold text-[#1E1A18]">
+                First Dealer (Banker)
+              </legend>
+              <p className="mt-0.5 text-xs text-[#524943]">
+                Select who starts as the dealer, or pick randomly at round start.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => dealerSelection.onChangeDealerChoice('random')}
+                  aria-pressed={dealerSelection.dealerChoice === 'random'}
+                  className={`min-h-[40px] rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    dealerSelection.dealerChoice === 'random'
+                      ? 'border-[#7C2D36] bg-[#7C2D36] text-[#FAF7F2]'
+                      : 'border-[#C6B8A6] bg-[#FAF7F2] text-[#1E1A18] hover:bg-[#EFE8DC]'
+                  }`}
+                >
+                  Random Dealer
+                </button>
+                {seats.map((seat, idx) => {
+                  const selected = dealerSelection.dealerChoice === idx;
+                  return (
+                    <button
+                      key={`dealer-choice-${seat.id}`}
+                      type="button"
+                      onClick={() => dealerSelection.onChangeDealerChoice(idx)}
+                      aria-pressed={selected}
+                      className={`min-h-[40px] rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                        selected
+                          ? 'border-[#7C2D36] bg-[#7C2D36] text-[#FAF7F2]'
+                          : 'border-[#C6B8A6] bg-[#FAF7F2] text-[#1E1A18] hover:bg-[#EFE8DC]'
+                      }`}
+                    >
+                      {seat.name.trim() || `Seat ${idx + 1}`}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          )}
 
           {attemptedSubmit && !validation.valid && (
             <div

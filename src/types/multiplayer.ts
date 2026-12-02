@@ -29,14 +29,22 @@ export const BOT_DIFFICULTY_DESCRIPTIONS: Record<BotDifficulty, string> = {
   hard: 'Tracks every revealed card and updates remaining-deck odds.',
 };
 
+export interface SeatValidationOptions {
+  minPlayers?: number;
+  maxPlayers?: number;
+}
+
 export function validateMultiplayerSeats(
-  seats: readonly PlayerSeatConfig[]
+  seats: readonly PlayerSeatConfig[],
+  options: SeatValidationOptions = {}
 ): SeatValidationResult {
+  const minPlayers = options.minPlayers ?? 2;
+  const maxPlayers = options.maxPlayers ?? 4;
   const errors: string[] = [];
   const seatErrors: Record<number, string> = {};
 
-  if (seats.length < 2 || seats.length > 4) {
-    errors.push('Choose between 2 and 4 total players.');
+  if (seats.length < minPlayers || seats.length > maxPlayers) {
+    errors.push(`Choose between ${minPlayers} and ${maxPlayers} total players.`);
   }
 
   const humanCount = seats.filter((s) => s.type === 'human').length;

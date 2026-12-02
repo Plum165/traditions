@@ -7,16 +7,17 @@ import {
 } from '../games';
 
 describe('Archive Games Registry', () => {
-  it('publishes Sevens (OC-001), Porridge / Sekaku (OC-002), Red or Black (OC-003), Go Fish (OC-004), and OMO (OC-005)', () => {
+  it('publishes Sevens (OC-001), Porridge / Sekaku (OC-002), Red or Black (OC-003), Go Fish (OC-004), OMO (OC-005), and 7½ (OC-006)', () => {
     expect(PUBLISHED_GAMES.map((g) => g.slug)).toEqual([
       'sevens',
       'porridge',
       'red-or-black',
       'go-fish',
       'omo',
+      'seven-and-a-half',
     ]);
     expect(getActiveCategories()).toEqual([
-      { category: 'Card Games', count: 4 },
+      { category: 'Card Games', count: 5 },
       { category: 'Board Games', count: 1 },
     ]);
   });
@@ -73,6 +74,19 @@ describe('Archive Games Registry', () => {
 
     const searchResults = searchGames('omo', 'Board Games');
     expect(searchResults.map((g) => g.slug)).toEqual(['omo']);
+  });
+
+  it('resolves 7½ (OC-006) by slug and alias search', () => {
+    const sevenAndHalf = getGameBySlug('seven-and-a-half');
+    expect(sevenAndHalf).toBeDefined();
+    expect(sevenAndHalf?.accessionCode).toBe('OC-006');
+    expect(sevenAndHalf?.category).toBe('Card Games');
+    expect(sevenAndHalf?.alternativeNames).toContain('Seven and a Half');
+    expect(sevenAndHalf?.coverImage.isIllustrative).toBe(true);
+    expect(sevenAndHalf?.interactiveExperiences?.playPath).toBe('/games/seven-and-a-half/play');
+
+    const aliasResults = searchGames('sette e mezzo', 'Card Games');
+    expect(aliasResults.map((g) => g.slug)).toEqual(['seven-and-a-half']);
   });
 
   it('ensures every published game has required archival metadata', () => {
