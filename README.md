@@ -1,6 +1,6 @@
 # Our Childhood – Digital Cultural Games Archive
 
-A mobile-first digital cultural archive dedicated to documenting and preserving Coloured childhood games, traditions, house rules, and shared memories.
+A mobile-first digital cultural archive dedicated to documenting and preserving Coloured childhood games, traditions, house rules.
 
 ## Current Archive Scope
 
