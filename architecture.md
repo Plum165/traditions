@@ -7,7 +7,7 @@
 The architecture follows three core engineering principles:
 
 1. **Separation of Content and Presentation**: Game rules, variations, and cultural notes live in strongly typed structured data modules (`src/content/games/`), completely decoupled from React UI components.
-2. **Separation of Game Engine and UI**: Interactive gameplay logic (`src/games/sevens/engine/`, `src/games/porridge/engine/`, `src/games/redOrBlack/engine/`, `src/games/goFish/engine/`, `src/games/omo/engine/`, `src/games/sevenAndHalf/engine/`) is written as pure, immutable, deterministic TypeScript modules independent of React components and covered by automated unit tests (`vitest`).
+2. **Separation of Game Engine and UI**: Interactive gameplay logic (`src/games/sevens/engine/`, `src/games/porridge/engine/`, `src/games/redOrBlack/engine/`, `src/games/goFish/engine/`, `src/games/omo/engine/`, `src/games/sevenAndHalf/engine/`, `src/games/donkey/engine/`) is written as pure, immutable, deterministic TypeScript modules independent of React components and covered by automated unit tests (`vitest`).
 3. **Template-Driven Scalability & CMS Readiness**: Every game entry renders dynamically through `GameDetailsTemplate`, and data access is abstracted behind `GameRepository` (`src/types/game.ts`).
 
 ---
@@ -18,11 +18,11 @@ The architecture follows three core engineering principles:
 | :--- | :--- | :--- |
 | Framework | React 19 + TypeScript | Component architecture and static type safety |
 | Build Tool | Vite 8 | Fast bundling and route-based code splitting |
-| Routing | React Router DOM 7 | Client-side navigation (`/`, `/games`, `/games/:slug`, `/games/sevens/learn`, `/games/sevens/play`, `/games/porridge/play`, `/games/red-or-black/play`, `/games/go-fish/play`, `/games/omo/play`, `/games/seven-and-a-half/play`, `/about`, `/contribute`) |
+| Routing | React Router DOM 7 | Client-side navigation (`/`, `/games`, `/games/:slug`, `/games/sevens/learn`, `/games/sevens/play`, `/games/porridge/play`, `/games/red-or-black/play`, `/games/go-fish/play`, `/games/omo/play`, `/games/seven-and-a-half/play`, `/games/donkey/play`, `/about`, `/contribute`) |
 | Styling | Tailwind CSS v4 | Mobile-first responsive styling and archival design tokens |
 | Icons | Lucide React | Accessible affordance icons |
 | Animation | Motion (`motion/react`) | Subtle compositor-only transitions respecting `prefers-reduced-motion` |
-| Testing | Vitest 5 | Automated unit tests for Sevens, Porridge, Red or Black, Go Fish, OMO, 7½ engines, and archive registry |
+| Testing | Vitest 5 | Automated unit tests for Sevens, Porridge, Red or Black, Go Fish, OMO, 7½, Donkey engines, and archive registry |
 | Hosting | Vercel (compatible) | Static SPA deployment with `vercel.json` fallback rewrites |
 
 ---
@@ -58,6 +58,7 @@ The architecture follows three core engineering principles:
 │   │   ├── README.md              # Guide to authoring new games
 │   │   ├── __tests__/             # Registry & archival schema Vitest suite
 │   │   └── games/
+│   │       ├── donkey.ts          # Donkey documentation
 │   │       ├── goFish.ts          # Go Fish documentation
 │   │       ├── index.ts           # Central game registry & query helpers
 │   │       ├── omo.ts             # OMO grid word-building documentation
@@ -66,6 +67,10 @@ The architecture follows three core engineering principles:
 │   │       ├── sevenAndHalf.ts    # 7½ (Seven and a Half) documentation
 │   │       └── sevens.ts          # Sevens baseline documentation
 │   ├── games/
+│   │   ├── donkey/
+│   │   │   ├── README.md          # Donkey engine, passing chains, Sneak Freeze & bot docs
+│   │   │   ├── components/        # DonkeySetupPanel, DonkeyPassDeviceScreen, DonkeyVictoryPanel, DonkeyTable
+│   │   │   └── engine/            # Pure 52-card deckManager, matchingEngine, letterManager, reactionEngine, botStrategy, gameEngine, and Vitest suite
 │   │   ├── goFish/
 │   │   │   ├── README.md          # Go Fish engine, book collection, bot memory & strategy docs
 │   │   │   ├── components/        # GoFishSetupPanel, GoFishPassDeviceScreen, GoFishVictory, FishPond, PlayerStatus, PlayerHand, OpponentSelector, RankSelector, RequestConfirmation, GameNotification, BookCollection, GoFishTable
@@ -94,6 +99,7 @@ The architecture follows three core engineering principles:
 │   ├── pages/
 │   │   ├── AboutPage.tsx
 │   │   ├── ContributePage.tsx
+│   │   ├── DonkeyPlayPage.tsx
 │   │   ├── GamePage.tsx
 │   │   ├── GamesLibraryPage.tsx
 │   │   ├── GoFishPlayPage.tsx
@@ -160,6 +166,11 @@ The architecture follows three core engineering principles:
 - **Shared 2–6 Player Setup & Privacy (`MultiplayerSetupForm`, `SevenAndHalfPassDeviceScreen`, `SevenAndHalfVictoryPanel`)**: Extends `MultiplayerSetupForm` (`maxPlayers={6}`, `dealerSelection`) while reusing `SharedPassDeviceScreen`, `SharedVictoryPanel`, and `GameCardTile`. `getPublicSevenAndHalfView` strips hidden face-down initial cards (`null`) for non-active/opponent seats and enforces reveal beats (`pendingTurnAdvance`) before multi-human device handovers.
 - **40-Card Engine, Chips & Dealer Takeover (`cardValues.ts`, `bettingManager.ts`, `dealerManager.ts`)**: Removes 8s, 9s, and 10s (`createDeck`); evaluates Ace = 1, 2–7 = face, J/Q/K = 0.5 plus optional Natural 7½, Wild Card (Matta), and Pair of Sevens variants; tracks `dealerBankroll` separately from `player.balance` with bankroll coverage caps and immediate bust stake forfeiture; and rotates the dealer seat to the earliest qualifying exact 7½ non-dealer in dealing order.
 - **Unseen-Deck Bayesian AI (`probabilityEngine.ts`, `botStrategy.ts`)**: `createBotObservation` never exposes `deck` or hidden opponent initial cards; Hard bots evaluate exact remaining-deck EV and opponent hand distributions for both Player and Dealer turns.
+
+### Donkey (`src/games/donkey/`)
+- **Shared Setup, Privacy & 52-Card Conservation (`deckManager.ts`, `matchingEngine.ts`, `getPublicDonkeyView`)**: Reuses `MultiplayerSetupForm` (`maxPlayers={4}`), `SharedPassDeviceScreen`, `SharedVictoryPanel`, and `GameCardTile`. Maintains strict 52-card conservation across hands, `stockPile`, and `discardPile`, recycling shuffled discards automatically whenever `stockPile` runs empty, while keeping unseen hands and stock order private.
+- **2-Player & 3–4 Player Passing + Sneak Freeze (`gameEngine.ts`, `reactionEngine.ts`, `letterManager.ts`)**: Supports standard 3–4 player passing chains alongside the dedicated 2-player exchange (`initiator-draw -> initiator-pass -> opponent-return -> initiator-discard -> switch`), halts passing as soon as a 4-of-a-kind or same-suit set is formed, triggers Sneak Freeze (auto-discarding any 5th odd card), resolves reaction windows for 2p and 3–4p tables, and advances `D → O → N → K → E → Y` elimination standings.
+- **Cheat-Free Bots & Scaled Reactions (`botStrategy.ts`, `reactionEngine.ts`)**: `createBotDonkeyObservation` hides `stockPile` and opponent hands while Easy/Normal/Hard bots scale passing/discard memory and Sneak Freeze reaction speed (`planBotReaction`).
 
 ---
 

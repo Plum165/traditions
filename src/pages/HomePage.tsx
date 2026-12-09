@@ -12,14 +12,14 @@ import { GameCard } from '../components/games/GameCard';
 
 export function HomePage() {
   const featuredGames = getFeaturedGames();
-  const recentGames = getRecentGames(6);
+  const recentGames = getRecentGames(7);
   const activeCategories = getActiveCategories();
 
   return (
     <>
       <DocumentHead
         title="Our Childhood – Digital Cultural Games Archive"
-        description="Preserving Coloured childhood games, house rules, and neighbourhood traditions. Explore documented rules for Sevens, Porridge (Sekaku), Red or Black, Go Fish, OMO, and 7½, and contribute family memories."
+        description="Preserving Coloured childhood games, house rules, and neighbourhood traditions. Explore documented rules for Sevens, Porridge (Sekaku), Red or Black, Go Fish, OMO, 7½, and Donkey, and contribute family memories."
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'WebSite',
@@ -123,8 +123,8 @@ export function HomePage() {
                 03. Built to Grow Carefully
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#4A413B]">
-                Each game—including Sevens, Porridge (Sekaku), Red or Black, Go Fish, OMO, and
-                7½—is added only after real community rules, variations, and open questions are
+                Each game—including Sevens, Porridge (Sekaku), Red or Black, Go Fish, OMO, 7½, and
+                Donkey—is added only after real community rules, variations, and open questions are
                 documented honestly.
               </p>
             </div>
@@ -170,8 +170,9 @@ export function HomePage() {
                 <strong className="font-medium text-[#1E1A18]">Porridge / Sekaku</strong> (OC-002),{' '}
                 <strong className="font-medium text-[#1E1A18]">Red or Black</strong> (OC-003),{' '}
                 <strong className="font-medium text-[#1E1A18]">Go Fish</strong> (OC-004),{' '}
-                <strong className="font-medium text-[#1E1A18]">OMO</strong> (OC-005), and{' '}
-                <strong className="font-medium text-[#1E1A18]">7½</strong> (OC-006).
+                <strong className="font-medium text-[#1E1A18]">OMO</strong> (OC-005),{' '}
+                <strong className="font-medium text-[#1E1A18]">7½</strong> (OC-006), and{' '}
+                <strong className="font-medium text-[#1E1A18]">Donkey</strong> (OC-007).
                 Rather than filling the library with invented entries, each game is published only
                 after its rules, variations, and unresolved edge cases are carefully recorded.
               </p>
@@ -291,8 +292,8 @@ export function HomePage() {
               </h2>
               <p className="mt-2.5 text-base leading-relaxed text-[#3F3833]">
                 Know a childhood game that belongs here, remember another variation of Sevens,
-                Porridge (Sekaku), Red or Black, Go Fish, OMO, or 7½, or can confirm one of the
-                open house-rule questions? Read how contributions are documented and reviewed.
+                Porridge (Sekaku), Red or Black, Go Fish, OMO, 7½, or Donkey, or can confirm one of
+                the open house-rule questions? Read how contributions are documented and reviewed.
               </p>
             </div>
             <div className="shrink-0">

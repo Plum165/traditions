@@ -11,6 +11,7 @@ A mobile-first digital cultural archive dedicated to documenting and preserving 
   - **Go Fish** (`/games/go-fish`, `OC-004`) — Documenting the multiplayer book-collecting card game, dealing rules, asking for ranks, drawing from the fish pond, empty-hand rules, worked three-player example, and household variations.
   - **OMO** (`/games/omo`, `OC-005`) — Documenting the grid-based O and M word-building game, placement and letter-reuse rules, horizontal/vertical/diagonal OMO scoring, bonus turn mechanics, and digital responsiveness considerations.
   - **7½ (Seven and a Half)** (`/games/seven-and-a-half`, `OC-006`) — Documenting the 40-card banking game (8s, 9s, 10s removed), Ace = 1, 2–7 = face value, J/Q/K = ½, Hit/Stand turns against the dealer, immediate bust forfeiture, banker takeover on exact 7½, and optional house variations.
+  - **Donkey** (`/games/donkey`, `OC-007`) — Documenting the fast-paced 52-card matching and reaction game (Four of a Kind or Same Suit sets), 3–4 player passing chains, special 2-player exchange rules, Sneak Freeze hand-down reaction challenges, and `D → O → N → K → E → Y` elimination scoring.
 - **Interactive Experiences**:
   - **Learn to Play Sevens** (`/games/sevens/learn`) — 7-lesson interactive tutorial with card examples, instant quiz feedback, and live set-validation practice.
   - **Play Sevens** (`/games/sevens/play`) — Mobile-first playable 2–4 player Sevens supporting Draw Pile or top Discard Pile drawing, differentiated shading for newly drawn cards, selectable **Everyday Classic** (multi-pip) or **Archival Minimal** card textures, live bot move telegraphing, 7-card and 11-card hands, Pass and Play with optional bot opponents and turn-privacy screens, deterministic bots, persistent on-table victory standings, post-game step-by-step match replay revealing bots' cards, and configurable unresolved house rules.
@@ -19,10 +20,11 @@ A mobile-first digital cultural archive dedicated to documenting and preserving 
   - **Play Go Fish** (`/games/go-fish/play`) — Interactive 2–4 player 52-card Go Fish reusing shared multiplayer setup, Pass and Play privacy handovers, Mixed Human + Bot seats, Easy/Normal/Hard memory-and-probability AI bots, automatic four-card book collection, empty-hand refills, stalemate detection, and in-game victory standings.
   - **Play OMO** (`/games/omo/play`) — Interactive 2–4 player grid-based O and M word-building game reusing shared multiplayer setup, Pass and Play handovers, Mixed Human + Bot seats, viewport-adaptive grid dimensions, Easy/Normal/Hard bots with bonus-turn-aware lookahead, letter reuse, multi-OMO scoring, and in-game victory standings.
   - **Play 7½ (Seven and a Half)** (`/games/seven-and-a-half/play`) — Interactive 2–6 player 40-card banking game reusing shared multiplayer setup (`maxPlayers = 6`), Pass and Play privacy handovers, Easy/Normal/Hard unseen-deck EV bots (as Player and Dealer), Virtual Chips & Casual modes, optional deck cut, banker takeover on 7½, and optional Natural 7½, Wild Card, and Pair of Sevens rules.
+  - **Play Donkey** (`/games/donkey/play`) — Interactive 2–4 player 52-card Donkey reusing shared multiplayer setup (`maxPlayers = 4`), Pass and Play privacy handovers, Mixed Human + Bot tables, Easy/Normal/Hard bots with difficulty-scaled reaction timing, Four of a Kind / Same Suit sets, automatic stock recycling, Sneak Freeze reaction countdowns, and `D-O-N-K-E-Y` trackers.
 - **Core Routes**:
   - `/` – Archive homepage and introduction
   - `/games` – Searchable, category-filtered Games Library
-  - `/games/:slug` – Reusable game documentation template (`/games/sevens`, `/games/porridge`, `/games/red-or-black`, `/games/go-fish`, `/games/omo`, `/games/seven-and-a-half`)
+  - `/games/:slug` – Reusable game documentation template (`/games/sevens`, `/games/porridge`, `/games/red-or-black`, `/games/go-fish`, `/games/omo`, `/games/seven-and-a-half`, `/games/donkey`)
   - `/games/sevens/learn` – Interactive Sevens tutorial
   - `/games/sevens/play` – Playable Sevens card game
   - `/games/porridge/play` – Playable Porridge (Sekaku) card game
@@ -30,6 +32,7 @@ A mobile-first digital cultural archive dedicated to documenting and preserving 
   - `/games/go-fish/play` – Playable Go Fish card game
   - `/games/omo/play` – Playable OMO grid word-building game
   - `/games/seven-and-a-half/play` – Playable 7½ (Seven and a Half) card game
+  - `/games/donkey/play` – Playable Donkey card game
   - `/about` – Project purpose and cultural preservation principles
   - `/contribute` – How visitors can contribute games, corrections, variations, and memories
 

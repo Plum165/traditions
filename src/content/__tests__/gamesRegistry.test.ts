@@ -7,7 +7,7 @@ import {
 } from '../games';
 
 describe('Archive Games Registry', () => {
-  it('publishes Sevens (OC-001), Porridge / Sekaku (OC-002), Red or Black (OC-003), Go Fish (OC-004), OMO (OC-005), and 7½ (OC-006)', () => {
+  it('publishes Sevens (OC-001), Porridge / Sekaku (OC-002), Red or Black (OC-003), Go Fish (OC-004), OMO (OC-005), 7½ (OC-006), and Donkey (OC-007)', () => {
     expect(PUBLISHED_GAMES.map((g) => g.slug)).toEqual([
       'sevens',
       'porridge',
@@ -15,9 +15,10 @@ describe('Archive Games Registry', () => {
       'go-fish',
       'omo',
       'seven-and-a-half',
+      'donkey',
     ]);
     expect(getActiveCategories()).toEqual([
-      { category: 'Card Games', count: 5 },
+      { category: 'Card Games', count: 6 },
       { category: 'Board Games', count: 1 },
     ]);
   });
@@ -87,6 +88,19 @@ describe('Archive Games Registry', () => {
 
     const aliasResults = searchGames('sette e mezzo', 'Card Games');
     expect(aliasResults.map((g) => g.slug)).toEqual(['seven-and-a-half']);
+  });
+
+  it('resolves Donkey (OC-007) by slug and category search', () => {
+    const donkey = getGameBySlug('donkey');
+    expect(donkey).toBeDefined();
+    expect(donkey?.accessionCode).toBe('OC-007');
+    expect(donkey?.category).toBe('Card Games');
+    expect(donkey?.coverImage.isIllustrative).toBe(true);
+    expect(donkey?.variations).toHaveLength(2);
+    expect(donkey?.interactiveExperiences?.playPath).toBe('/games/donkey/play');
+
+    const searchResults = searchGames('donkey', 'Card Games');
+    expect(searchResults.map((g) => g.slug)).toEqual(['donkey']);
   });
 
   it('ensures every published game has required archival metadata', () => {

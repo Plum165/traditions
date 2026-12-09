@@ -1,4 +1,5 @@
 import type { Game, GameCategory, GameRepository } from '../../types/game';
+import { donkeyGame } from './donkey';
 import { goFishGame } from './goFish';
 import { omoGame } from './omo';
 import { porridgeGame } from './porridge';
@@ -17,6 +18,7 @@ export const ALL_GAMES: Game[] = [
   goFishGame,
   omoGame,
   sevenAndHalfGame,
+  donkeyGame,
 ];
 
 export const PUBLISHED_GAMES: Game[] = ALL_GAMES.filter(
